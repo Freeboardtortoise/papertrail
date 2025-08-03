@@ -1,0 +1,52 @@
+ScreenManager:
+    HomeScreen:
+    ScanScreen:
+
+<HomeScreen>:
+    name: "home"
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 10
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.5    # 50% of screen height
+            md_bg_color: 0.95, 0.95, 0.95, 1
+            padding: 10
+            spacing: 10
+
+            MDLabel:
+                text: "Welcome to PaperTrail"
+                halign: "center"
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.05    # The other 50%
+            md_bg_color: 0.85, 1, 0.85, 1
+            padding: 10
+            spacing: 10
+
+            MDRectangleFlatButton:
+                text: "Close"
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                on_press: app.close()
+            MDRectangleFlatButton:
+                text: "scan slip"
+                padding: 10
+                spacing: 10
+                pos_hint: {'center_x': 0.7, 'center_y': 0.5}
+                on_press: app.scanSlipScreen()
+
+<ScanScreen>:
+    name: "scan"
+    MDRectangleFlatButton:
+        text: 'back'
+        padding: 10
+        spacing: 10
+        on_press: app.home()
+    Camera:
+        id: cam
+        resolution: (640, 480)
+        play: True
+
